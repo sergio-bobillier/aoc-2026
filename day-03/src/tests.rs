@@ -1,200 +1,204 @@
 use super::*;
 
-mod with_one_square {
+mod count_aligned_squares {
   use super::*;
 
-  mod at_the_corners {
+  mod with_one_square {
     use super::*;
 
-    #[test]
-    fn returns_1() {
-      let map = String::from(
-        r#"
-        #...#
-        .....
-        .....
-        .....
-        #...#
-        "#.trim()
-      );
+    mod at_the_corners {
+      use super::*;
 
-      assert_eq!(count_squares_in_map(map), 1);
+      #[test]
+      fn returns_1() {
+        let map = String::from(
+          r#"
+          #...#
+          .....
+          .....
+          .....
+          #...#
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 1);
+      }
+    }
+
+    mod towards_a_side {
+      use super::*;
+
+      #[test]
+      fn returns_1() {
+        let map = String::from(
+          r#"
+          .#..#
+          .....
+          .....
+          .#..#
+          .....
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 1);
+      }
+    }
+
+    mod towards_the_center {
+      use super::*;
+
+      #[test]
+      fn returns_1() {
+        let map = String::from(
+          r#"
+          .....
+          .....
+          .##..
+          .##..
+          .....
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 1);
+      }
+    }
+
+    mod between_other_trees {
+      use super::*;
+
+      #[test]
+      fn returns_1() {
+        let map = String::from(
+          r#"
+          #.###
+          .##.#
+          ##.##
+          .#.#.
+          .##.#
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 1);
+      }
     }
   }
 
-  mod towards_a_side {
+  mod with_two_squares {
     use super::*;
 
-    #[test]
-    fn returns_1() {
-      let map = String::from(
-        r#"
-        .#..#
-        .....
-        .....
-        .#..#
-        .....
-        "#.trim()
-      );
+    mod a_square_with_another {
+      use super::*;
 
-      assert_eq!(count_squares_in_map(map), 1);
+      #[test]
+      fn returns_2() {
+        let map = String::from(
+          r#"
+          #..#
+          .##.
+          .##.
+          #..#
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 2);
+      }
+    }
+
+    mod a_square_at_the_bottom {
+      use super::*;
+
+      #[test]
+      fn returns_2() {
+        let map = String::from(
+          r#"
+          #...#
+          .....
+          ..#.#
+          .....
+          #.#.#
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 2);
+      }
+    }
+
+    mod two_squares_in_intersection {
+      use super::*;
+
+      #[test]
+      fn returns_2() {
+        let map = String::from(
+          r#"
+          #...#..
+          .......
+          ..#...#
+          .......
+          #...#..
+          .......
+          ..#...#
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 2);
+      }
+    }
+
+    mod two_squares_between_other_trees {
+      use super::*;
+
+      #[test]
+      fn returns_2() {
+        let map = String::from(
+          r#"
+          .##..
+          .##.#
+          .....
+          #.##.
+          ..##.
+          "#.trim()
+        );
+
+        assert_eq!(count_aligned_squares(map), 2);
+      }
     }
   }
 
-  mod towards_the_center {
+  mod with_five_squares {
     use super::*;
 
     #[test]
-    fn returns_1() {
+    fn returns_5() {
       let map = String::from(
         r#"
+        #.#.#
         .....
-        .....
-        .##..
-        .##..
-        .....
-        "#.trim()
-      );
-
-      assert_eq!(count_squares_in_map(map), 1);
-    }
-  }
-
-  mod between_other_trees {
-    use super::*;
-
-    #[test]
-    fn returns_1() {
-      let map = String::from(
-        r#"
-        #.###
-        .##.#
-        ##.##
-        .#.#.
-        .##.#
-        "#.trim()
-      );
-
-      assert_eq!(count_squares_in_map(map), 1);
-    }
-  }
-}
-
-mod with_two_squares {
-  use super::*;
-
-  mod a_square_with_another {
-    use super::*;
-
-    #[test]
-    fn returns_2() {
-      let map = String::from(
-        r#"
-        #..#
-        .##.
-        .##.
-        #..#
-        "#.trim()
-      );
-
-      assert_eq!(count_squares_in_map(map), 2);
-    }
-  }
-
-  mod a_square_at_the_bottom {
-    use super::*;
-
-    #[test]
-    fn returns_2() {
-      let map = String::from(
-        r#"
-        #...#
-        .....
-        ..#.#
+        #.#.#
         .....
         #.#.#
         "#.trim()
       );
 
-      assert_eq!(count_squares_in_map(map), 2);
+      assert_eq!(count_aligned_squares(map), 5);
     }
   }
 
-  mod two_squares_in_intersection {
+  mod with_thirty_squares {
     use super::*;
 
     #[test]
-    fn returns_2() {
+    fn returns_30() {
       let map = String::from(
         r#"
-        #...#..
-        .......
-        ..#...#
-        .......
-        #...#..
-        .......
-        ..#...#
+        #####
+        #####
+        #####
+        #####
+        #####
         "#.trim()
       );
 
-      assert_eq!(count_squares_in_map(map), 2);
+      assert_eq!(count_aligned_squares(map), 30);
     }
-  }
-
-  mod two_squares_between_other_trees {
-    use super::*;
-
-    #[test]
-    fn returns_2() {
-      let map = String::from(
-        r#"
-        .##..
-        .##.#
-        .....
-        #.##.
-        ..##.
-        "#.trim()
-      );
-
-      assert_eq!(count_squares_in_map(map), 2);
-    }
-  }
-}
-
-mod with_five_squares {
-  use super::*;
-
-  #[test]
-  fn returns_5() {
-    let map = String::from(
-      r#"
-      #.#.#
-      .....
-      #.#.#
-      .....
-      #.#.#
-      "#.trim()
-    );
-
-    assert_eq!(count_squares_in_map(map), 5);
-  }
-}
-
-mod with_thirty_squares {
-  use super::*;
-
-  #[test]
-  fn returns_30() {
-    let map = String::from(
-      r#"
-      #####
-      #####
-      #####
-      #####
-      #####
-      "#.trim()
-    );
-
-    assert_eq!(count_squares_in_map(map), 30);
   }
 }

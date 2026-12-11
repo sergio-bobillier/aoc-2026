@@ -60,7 +60,7 @@ impl VectorizedMap {
     }
 }
 
-fn count_squares_in_map(map: String) -> u32 {
+fn count_aligned_squares(map: String) -> u32 {
     let vectorized_map = VectorizedMap::new(map);
 
     let map_height = vectorized_map.height();
@@ -105,7 +105,7 @@ fn main() {
     let input_path = PathBuf::from("input/input.txt");
     let input = read_to_string(&input_path).expect(&format!("Could not read the input file: {:?}", input_path));
 
-    println!("The map contains {} squares", count_squares_in_map(input));
+    println!("The map contains {} aligned squares", count_aligned_squares(input));
 }
 
 #[cfg(test)]
