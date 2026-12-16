@@ -22,20 +22,24 @@ fn probe(characters: Vec<char>, target: &Regex, target_length: usize) -> Option<
 
 fn probe_with_wildcards(mut characters: Vec<char>, target: &Regex, target_length: usize, wildcards: usize) -> Option<String> {
     let mut wildcards_left = wildcards;
-    let mut rng = rand::rng();
+
+    let original_length = characters.len();
+    let mut length = 1;
 
     while wildcards_left > 0 {
-        characters.push(
-            characters
-                .choose(&mut rng)
-                .expect("There should be at least one character to choose")
-                .clone(),
-        );
+        let extras: Vec<Vec<char>> = characters.clone().into_iter().permutations(length).collect();
 
-        if let Some(string) = probe(characters.clone(), &target, target_length) {
-            return Some(string);
+        for extra in extras {
+            characters.extend(extra);
+
+            if let Some(string) = probe(characters.clone(), &target, target_length) {
+                return Some(string);
+            }
+
+            characters.truncate(original_length);
         }
 
+        length += 1;
         wildcards_left -= 1;
     }
 
@@ -78,22 +82,28 @@ pub fn instructions_for(barcode_string: &str) -> String {
     let characters = characters.into_iter().collect::<Vec<char>>();
 
     if let Some(string) = probe(characters.clone(), &target, target_length) {
+        println!("Input: {} -> Simple probing: {}", barcode_string, string);
         return string;
     }
 
-    if let Some(string) = probe_with_wildcards(characters.clone(), &target, target_length, wildcards) {
-        return string;
+    if wildcards > 0 {
+        if let Some(string) = probe_with_wildcards(characters.clone(), &target, target_length, wildcards) {
+            println!("Input: {} -> Probing with wildcards: {}", barcode_string, string);
+            return string;
+        }
     }
 
     if let Some(string) = probe(all_characters.clone(), &target, target_length) {
+        println!("Input: {} -> Simple probing with repetitions: {}", barcode_string, string);
         return string;
     }
 
-    if let Some(string) = probe_with_wildcards(all_characters.clone(), &target, target_length, wildcards) {
-        return string;
+    if wildcards > 0 {
+        if let Some(string) = probe_with_wildcards(all_characters.clone(), &target, target_length, wildcards) {
+            println!("Input: {} -> Probing with wildcards and repetitions: {}", barcode_string, string);
+            return string;
+        }
     }
-
-    println!("Not found! Input: {}", barcode_string);
 
     let mut rng = rand::rng();
 
@@ -105,5 +115,7 @@ pub fn instructions_for(barcode_string: &str) -> String {
             .clone()
     );
 
-    String::from(barcode_string).replace('?', &random_char)
+    let string = String::from(barcode_string).replace('?', &random_char);
+    println!("Input: {} -> Substitution: {}", barcode_string, string);
+    string
 }
