@@ -66,6 +66,10 @@ pub fn instructions_for(barcode_string: &str) -> String {
         target_source.push(char);
     }
 
+    if characters.len() == barcode_string.len() {
+        return String::from(barcode_string);
+    }
+
     if characters.is_empty() {
         return String::from("r");
     }
